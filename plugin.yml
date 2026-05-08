@@ -1,0 +1,6 @@
+name: best-practice-claude
+version: 1.0.0
+description: Personal engineering best practices skill for Claude Code — gist-backed, fork-friendly
+author: gokulnathan66
+skills:
+  - best-practices
