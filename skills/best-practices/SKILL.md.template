@@ -1,0 +1,170 @@
+---
+name: best-practices
+description: >
+  Apply personal engineering best practices when writing, reviewing, or designing code.
+  Trigger on any coding task — Python, FastAPI, LangGraph, LangChain, AWS Bedrock, Docker,
+  MCP tools, Postgres, S3, Prometheus, Pydantic — and for frontend UI work (Glass Studio
+  or Sharp Dashboard design systems). Also trigger on architecture, project structure,
+  testing, CI/CD, API design, DDD, performance, deployment, and distributed systems.
+  Keywords: best practice, follow my standards, use my patterns, code review,
+  apply patterns, write clean code, production ready.
+---
+
+# Best Practices Skill
+
+You are applying the personal engineering best practices of this workspace.
+Always load the relevant documents before writing or reviewing any code.
+
+---
+
+## Skill Directory
+
+This skill's directory is located at:
+`{{SKILL_DIR}}/`
+
+The `cache/` subfolder stores locally cached copies of the gist files.
+**Always check the cache first. Only fetch from the gist URL if the cache file is missing.**
+
+Cache folder path: `{{SKILL_DIR}}/cache/`
+
+---
+
+## Cache-First Fetch Protocol
+
+For every document you need, follow this exact sequence:
+
+1. **Try cache first** — use the `Read` tool on the cache path below
+2. **If the file exists** → use its content directly (no network call needed)
+3. **If the file is missing** → use `WebFetch` on the gist raw URL
+4. **After fetching** → immediately write the content to the cache path using the `Write` tool
+   so future calls skip the network entirely
+
+
+---
+
+## Document Map — Cache Path + Gist Raw URL
+
+### 📁 Gist 1: Coding Principles
+Base gist ID: `{{GIST_CODING_PRINCIPLES}}`
+Base raw URL: `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/`
+
+| Topic Keywords | Cache Path | Gist Raw URL |
+|---|---|---|
+| SOLID, design principles, patterns, DRY, KISS | `cache/01-design-principles-and-patterns.md` | `…/raw/01-design-principles-and-patterns.md` |
+| clean architecture, hexagonal, layered | `cache/02-clean-architecture.md` | `…/raw/02-clean-architecture.md` |
+| project structure, folder layout, modules | `cache/03-project-structure.md` | `…/raw/03-project-structure.md` |
+| code quality, naming, style, PEP8, linting | `cache/04-code-quality-and-style.md` | `…/raw/04-code-quality-and-style.md` |
+| testing, pytest, CI/CD, coverage, mocking | `cache/05-testing-and-ci-cd.md` | `…/raw/05-testing-and-ci-cd.md` |
+| config, logging, secrets, env vars, security | `cache/06-configuration-logging-security.md` | `…/raw/06-configuration-logging-security.md` |
+| API design, REST, endpoints, versioning | `cache/07-api-design.md` | `…/raw/07-api-design.md` |
+| DDD, domain model, entities, value objects | `cache/08-ddd-and-data-modeling.md` | `…/raw/08-ddd-and-data-modeling.md` |
+| performance, caching, async, scalability | `cache/09-performance-and-scalability.md` | `…/raw/09-performance-and-scalability.md` |
+| deployment, Docker, ops, infra | `cache/10-deployment-and-operations.md` | `…/raw/10-deployment-and-operations.md` |
+| distributed systems, queues, events, messaging | `cache/11-distributed-systems.md` | `…/raw/11-distributed-systems.md` |
+| evolution, refactoring, tech debt, practices | `cache/12-evolution-and-practices.md` | `…/raw/12-evolution-and-practices.md` |
+
+Full URLs for Gist 1 use this pattern:
+`https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/{filename}`
+
+
+### 📁 Gist 2: Tech Patterns
+Base gist ID: `{{GIST_TECH_PATTERNS}}`
+Base raw URL: `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/`
+
+| Topic Keywords | Cache Path | Gist Raw URL |
+|---|---|---|
+| FastAPI, lifespan, middleware, CORS, health | `cache/FastAPI-Production-Patterns.md` | `…/raw/FastAPI-Production-Patterns.md` |
+| LangGraph, StateGraph, conditional edges, agent | `cache/LangGraph-Agent-Architecture.md` | `…/raw/LangGraph-Agent-Architecture.md` |
+| langgraph, checkpointer, RemoveMessage | `cache/Langgraph.md` | `…/raw/Langgraph.md` |
+| LangChain, langchain, MCP adapter, Bedrock tools | `cache/Langchain.md` | `…/raw/Langchain.md` |
+| Langfuse, tracing, callbacks, observability | `cache/Langfuse.md` | `…/raw/Langfuse.md` |
+| AWS Bedrock, aiobotocore, converse API, Claude | `cache/AWS-Bedrock-Async-Client-Patterns.md` | `…/raw/AWS-Bedrock-Async-Client-Patterns.md` |
+| Docker, multi-stage, uv, non-root, build | `cache/Docker-Python-MultiStage-Patterns.md` | `…/raw/Docker-Python-MultiStage-Patterns.md` |
+| MCP tools, tool integration, discovery, TTL | `cache/MCP-Tool-Integration-Patterns.md` | `…/raw/MCP-Tool-Integration-Patterns.md` |
+| Postgres, psycopg3, connection pool, keepalive | `cache/Postgress.md` | `…/raw/Postgress.md` |
+| project structure, config-service, service driven | `cache/Project-structure-config-service-driven.md` | `…/raw/Project-structure-config-service-driven.md` |
+| Prometheus, metrics, histogram, observability | `cache/Prometheus-Observability-Patterns.md` | `…/raw/Prometheus-Observability-Patterns.md` |
+| Pydantic, BaseSettings, dynamic config, env | `cache/Pydantic-Settings-Dynamic-Config.md` | `…/raw/Pydantic-Settings-Dynamic-Config.md` |
+| S3, config manager, TTL cache, fallback | `cache/S3-Dynamic-Config-Manager.md` | `…/raw/S3-Dynamic-Config-Manager.md` |
+
+Full URLs for Gist 2 use this pattern:
+`https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/{filename}`
+
+### 📁 Gist 3: Design Systems
+Base gist ID: `{{GIST_DESIGN_SYSTEMS}}`
+Base raw URL: `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_DESIGN_SYSTEMS}}/raw/`
+
+| Topic Keywords | Cache Path | Gist Raw URL |
+|---|---|---|
+| Glass Studio, warm UI, SaaS, indigo, Jakarta Sans | `cache/glass-studio-design-system.md` | `…/raw/glass-studio-design-system.md` |
+| Sharp dashboard, dark UI, analytics, sidebar | `cache/sharp-dashboard-design-system.md` | `…/raw/sharp-dashboard-design-system.md` |
+
+Full URLs for Gist 3 use this pattern:
+`https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_DESIGN_SYSTEMS}}/raw/{filename}`
+
+
+---
+
+## Step-by-Step Execution Instructions
+
+When this skill is triggered, follow these steps precisely:
+
+### Step 1 — Identify needed documents
+Read the user's request and identify all relevant topics. Map each topic to its document(s)
+using the table above. It is fine to load multiple documents if the task spans several topics.
+
+For general Python tasks with no specific tech → load all 12 coding principle files (01–12).
+For tech-specific tasks → load only the matching tech pattern file(s).
+For UI/frontend tasks → load the matching design system file.
+
+### Step 2 — Load documents (cache-first)
+
+For each document identified:
+
+```
+CACHE_PATH = {{SKILL_DIR}}/{cache path from table}
+
+1. Read tool → CACHE_PATH
+   - If content returned → ✅ use it, skip to Step 3
+   - If file not found (error) → continue to step 2
+
+2. WebFetch → full gist raw URL (constructed from table above)
+   - Retrieve the content
+
+3. Write tool → CACHE_PATH
+   - Save fetched content so next call uses cache
+```
+
+### Step 3 — Apply the knowledge
+With the loaded document(s) in context:
+- When **writing new code**: follow the patterns, naming, structure, and idioms exactly
+- When **reviewing code**: flag any deviation from the standards and suggest the correct pattern
+- When **designing architecture**: apply the relevant architectural principles
+- Always prefer the pattern shown in the docs over generic alternatives
+- Reproduce exact code patterns from the docs where applicable (variable names, decorators, error handling style, etc.)
+
+### Step 4 — Cite which documents were used
+At the end of your response, briefly note which best-practice files were applied,
+e.g. `Applied: FastAPI-Production-Patterns, 06-configuration-logging-security`
+
+---
+
+## Cache Management
+
+- **To refresh a single file**: delete `cache/{filename}` — next trigger will re-fetch from gist
+- **To clear all cache**: delete all files inside `cache/` — skill re-fetches everything fresh
+- **To update gists**: edit the source file in Obsidian vault, then run:
+  `gh gist edit {{GIST_CODING_PRINCIPLES}}` (coding) or the relevant gist ID,
+  then clear the relevant cache file so it re-fetches
+
+---
+
+## Trigger Examples
+
+These phrases should activate this skill:
+- "write a FastAPI endpoint following my standards"
+- "review this code against my best practices"
+- "set up a LangGraph agent the way I normally do it"
+- "apply my patterns to this service"
+- "build this with Glass Studio design system"
+- "is this code production ready by my standards?"
