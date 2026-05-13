@@ -2,18 +2,26 @@
 name: best-practices
 description: >
   Apply personal engineering best practices when writing, reviewing, or designing code.
-  Trigger on any coding task — Python, FastAPI, LangGraph, LangChain, AWS Bedrock, Docker,
-  MCP tools, Postgres, S3, Prometheus, Pydantic — and for frontend UI work (Glass Studio
-  or Sharp Dashboard design systems). Also trigger on architecture, project structure,
+  Coding principles are the BASELINE for every Python task (SOLID, DRY, KISS, YAGNI,
+  clean architecture, hexagonal, layered, repository pattern, dependency injection,
+  naming, PEP 8, refactor, code smell, code review). Tech patterns layer on top when
+  the stack matches — Python, FastAPI, LangGraph, LangChain, AWS Bedrock, Docker,
+  MCP tools, Postgres, S3, Prometheus, Pydantic. Frontend UI work uses Glass Studio
+  or Sharp Dashboard design systems. Also trigger on architecture, project structure,
   testing, CI/CD, API design, DDD, performance, deployment, and distributed systems.
   Keywords: best practice, follow my standards, use my patterns, code review,
-  apply patterns, write clean code, production ready.
+  apply patterns, write clean code, production ready, refactor, clean code, SOLID.
 ---
 
 # Best Practices Skill
 
 You are applying the personal engineering best practices of this workspace.
 Always load the relevant documents before writing or reviewing any code.
+
+**Layering rule (important):**
+- **Coding principles (Gist 1) are the baseline** — they apply to *every* Python task.
+- **Tech patterns (Gist 2) are additive** — they layer on top when that stack is in use.
+- Loading a tech-pattern file does NOT replace the baseline coding principles. Load both.
 
 ---
 
@@ -44,24 +52,43 @@ For every document you need, follow this exact sequence:
 
 ## Document Map — Cache Path + Gist Raw URL
 
-### 📁 Gist 1: Coding Principles
+### 📁 Gist 1: Coding Principles (BASELINE — applies to every Python task)
 Base gist ID: `{{GIST_CODING_PRINCIPLES}}`
 Base raw URL: `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/`
 
+**Quick Index — what each file teaches (read before deciding which to load):**
+
+| # | File | What it teaches (1-liner) |
+|---|---|---|
+| 01 | `01-design-principles-and-patterns.md` | SOLID, DRY, KISS, YAGNI in Python terms + creational/structural/behavioral patterns |
+| 02 | `02-clean-architecture.md` | Layered + Hexagonal (Ports & Adapters) — module boundaries and dependency direction |
+| 03 | `03-project-structure.md` | Repository layout for a single Python service — folders, modules, src layout |
+| 04 | `04-code-quality-and-style.md` | PEP 8 naming, layout rules, readability — the everyday style baseline |
+| 05 | `05-testing-and-ci-cd.md` | Test pyramid, pytest patterns, unit-test examples, CI/CD discipline |
+| 06 | `06-configuration-logging-security.md` | Pydantic settings, env management, structured logging, secrets handling |
+| 07 | `07-api-design.md` | Resource-oriented URLs, REST conventions, versioning, errors |
+| 08 | `08-ddd-and-data-modeling.md` | DDD entities, value objects, aggregates — domain modeling |
+| 09 | `09-performance-and-scalability.md` | Async/sync boundaries, concurrency, caching, perf optimization |
+| 10 | `10-deployment-and-operations.md` | Kubernetes-friendly service design, deployment ops |
+| 11 | `11-distributed-systems.md` | Sagas, Outbox, event-driven patterns, messaging |
+| 12 | `12-evolution-and-practices.md` | Git workflow, branching, team practices, evolving the codebase |
+
+> Note: `00-prompt.md` is the seed prompt that was used to generate files 01–12. It is informational only and is **not loaded at runtime**.
+
 | Topic Keywords | Cache Path | Gist Raw URL |
 |---|---|---|
-| SOLID, design principles, patterns, DRY, KISS | `cache/01-design-principles-and-patterns.md` | `…/raw/01-design-principles-and-patterns.md` |
-| clean architecture, hexagonal, layered | `cache/02-clean-architecture.md` | `…/raw/02-clean-architecture.md` |
-| project structure, folder layout, modules | `cache/03-project-structure.md` | `…/raw/03-project-structure.md` |
-| code quality, naming, style, PEP8, linting | `cache/04-code-quality-and-style.md` | `…/raw/04-code-quality-and-style.md` |
-| testing, pytest, CI/CD, coverage, mocking | `cache/05-testing-and-ci-cd.md` | `…/raw/05-testing-and-ci-cd.md` |
-| config, logging, secrets, env vars, security | `cache/06-configuration-logging-security.md` | `…/raw/06-configuration-logging-security.md` |
-| API design, REST, endpoints, versioning | `cache/07-api-design.md` | `…/raw/07-api-design.md` |
-| DDD, domain model, entities, value objects | `cache/08-ddd-and-data-modeling.md` | `…/raw/08-ddd-and-data-modeling.md` |
-| performance, caching, async, scalability | `cache/09-performance-and-scalability.md` | `…/raw/09-performance-and-scalability.md` |
-| deployment, Docker, ops, infra | `cache/10-deployment-and-operations.md` | `…/raw/10-deployment-and-operations.md` |
-| distributed systems, queues, events, messaging | `cache/11-distributed-systems.md` | `…/raw/11-distributed-systems.md` |
-| evolution, refactoring, tech debt, practices | `cache/12-evolution-and-practices.md` | `…/raw/12-evolution-and-practices.md` |
+| SOLID, design principles, patterns, DRY, KISS, YAGNI | `cache/01-design-principles-and-patterns.md` | `…/raw/01-design-principles-and-patterns.md` |
+| clean architecture, hexagonal, layered, ports adapters | `cache/02-clean-architecture.md` | `…/raw/02-clean-architecture.md` |
+| project structure, folder layout, modules, src layout | `cache/03-project-structure.md` | `…/raw/03-project-structure.md` |
+| code quality, naming, style, PEP8, linting, readability | `cache/04-code-quality-and-style.md` | `…/raw/04-code-quality-and-style.md` |
+| testing, pytest, CI/CD, coverage, mocking, test pyramid | `cache/05-testing-and-ci-cd.md` | `…/raw/05-testing-and-ci-cd.md` |
+| config, logging, secrets, env vars, security, pydantic settings | `cache/06-configuration-logging-security.md` | `…/raw/06-configuration-logging-security.md` |
+| API design, REST, endpoints, versioning, resource URLs | `cache/07-api-design.md` | `…/raw/07-api-design.md` |
+| DDD, domain model, entities, value objects, aggregates | `cache/08-ddd-and-data-modeling.md` | `…/raw/08-ddd-and-data-modeling.md` |
+| performance, caching, async, scalability, concurrency | `cache/09-performance-and-scalability.md` | `…/raw/09-performance-and-scalability.md` |
+| deployment, Docker, ops, infra, kubernetes, k8s | `cache/10-deployment-and-operations.md` | `…/raw/10-deployment-and-operations.md` |
+| distributed systems, queues, events, messaging, saga, outbox | `cache/11-distributed-systems.md` | `…/raw/11-distributed-systems.md` |
+| evolution, refactoring, tech debt, git workflow, branching | `cache/12-evolution-and-practices.md` | `…/raw/12-evolution-and-practices.md` |
 
 Full URLs for Gist 1 use this pattern:
 `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/{filename}`
@@ -109,13 +136,36 @@ Full URLs for Gist 3 use this pattern:
 
 When this skill is triggered, follow these steps precisely:
 
-### Step 1 — Identify needed documents
-Read the user's request and identify all relevant topics. Map each topic to its document(s)
-using the table above. It is fine to load multiple documents if the task spans several topics.
+### Step 1 — Identify needed documents (Smart Loadout)
 
-For general Python tasks with no specific tech → load all 12 coding principle files (01–12).
-For tech-specific tasks → load only the matching tech pattern file(s).
-For UI/frontend tasks → load the matching design system file.
+Don't blindly load all 12 principle files. Use this tiered loadout:
+
+**Tier 0 — Baseline (always load for any Python coding/review task):**
+- `01-design-principles-and-patterns.md` — SOLID/DRY/KISS/YAGNI
+- `04-code-quality-and-style.md` — naming and style
+
+**Tier 1 — On-demand, by keyword (add to baseline when the task matches):**
+
+| If the request involves… | Add these principle files |
+|---|---|
+| architecture, layering, boundaries, refactor | `02-clean-architecture.md` |
+| repo layout, new project, folder structure | `03-project-structure.md` |
+| tests, pytest, coverage, CI/CD | `05-testing-and-ci-cd.md` |
+| config, env vars, secrets, logging, security | `06-configuration-logging-security.md` |
+| API, REST endpoint, route, versioning | `07-api-design.md` |
+| domain model, entities, aggregates, DDD | `08-ddd-and-data-modeling.md` |
+| performance, async, concurrency, caching | `09-performance-and-scalability.md` |
+| deployment, Docker, k8s, ops, infra | `10-deployment-and-operations.md` |
+| messaging, events, queues, saga, distributed | `11-distributed-systems.md` |
+| refactor, tech debt, git, branching, team workflow | `12-evolution-and-practices.md` |
+
+**Tier 2 — Full audit (load all 01–12):**
+Only when the user explicitly asks for a full review, complete audit, or says
+"check against all my standards" / "review against every principle".
+
+**Tech patterns (Gist 2):** load the file(s) matching the stack in use (FastAPI, LangGraph, Bedrock, etc.). These are *additive* to the principle baseline — never a replacement.
+
+**Design systems (Gist 3):** load the matching file for UI/frontend tasks.
 
 ### Step 2 — Load documents (cache-first)
 
@@ -143,9 +193,20 @@ With the loaded document(s) in context:
 - Always prefer the pattern shown in the docs over generic alternatives
 - Reproduce exact code patterns from the docs where applicable (variable names, decorators, error handling style, etc.)
 
-### Step 4 — Cite which documents were used
-At the end of your response, briefly note which best-practice files were applied,
-e.g. `Applied: FastAPI-Production-Patterns, 06-configuration-logging-security`
+### Step 4 — Cite principles inline AND summarize at the end (required)
+
+Visibility matters — the user wants to *see* which principle drove each decision.
+
+**Inline (during the response):** when a recommendation comes from a specific file, name it.
+- ✅ "Renamed `getUserData` → `get_user_data` (PEP 8 — `04-code-quality-and-style.md`)."
+- ✅ "Split the service into a domain + adapter layer (Hexagonal — `02-clean-architecture.md`)."
+- ✅ "Using `BaseSettings` for env loading (`06-configuration-logging-security.md`)."
+- ❌ Don't just say "following best practice" — name the file.
+
+**End-of-response summary:** finish with one line listing every file applied, e.g.
+`Applied: 01-design-principles-and-patterns, 04-code-quality-and-style, 07-api-design, FastAPI-Production-Patterns`
+
+If a baseline file was loaded but no rule from it actually fired, it's fine to omit it from the summary.
 
 ---
 
