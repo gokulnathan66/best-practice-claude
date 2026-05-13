@@ -5,7 +5,8 @@ install:
 
 uninstall:
 	@rm -rf "$(HOME)/.claude/skills/best-practices"
-	@echo "✅  best-practices skill removed"
+	@rm -rf "$(HOME)/.claude/skills/best-practices-v2"
+	@echo "✅  best-practices (v1 + v2) skills removed"
 
 update:
 	@git pull --ff-only

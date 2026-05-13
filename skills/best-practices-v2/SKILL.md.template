@@ -1,0 +1,206 @@
+---
+name: best-practices-v2
+description: >
+  Apply personal engineering best practices when writing, reviewing, or designing code.
+  V2 — docs are bundled as local resources (no network fetch). Coding principles are the
+  BASELINE for every Python task (SOLID, DRY, KISS, YAGNI, clean architecture, hexagonal,
+  layered, repository pattern, dependency injection, naming, PEP 8, refactor, code smell,
+  code review). Tech patterns layer on top when the stack matches — Python, FastAPI,
+  LangGraph, LangChain, AWS Bedrock, Docker, MCP tools, Postgres, S3, Prometheus, Pydantic.
+  Frontend UI work uses Glass Studio or Sharp Dashboard design systems. Also trigger on
+  architecture, project structure, testing, CI/CD, API design, DDD, performance,
+  deployment, and distributed systems. Keywords: best practice, follow my standards,
+  use my patterns, code review, apply patterns, write clean code, production ready,
+  refactor, clean code, SOLID.
+---
+
+# Best Practices Skill (v2 — Bundled Resources)
+
+You are applying the personal engineering best practices of this workspace.
+Always load the relevant documents before writing or reviewing any code.
+
+**Layering rule (important):**
+- **Coding principles (`resources/coding-principles/`) are the baseline** — apply to *every* Python task.
+- **Tech patterns (`resources/tech-patterns/`) are additive** — layer on top when the stack is in use.
+- Loading a tech-pattern file does NOT replace the baseline coding principles. Load both.
+
+**Difference from v1:** All docs live on-disk inside this skill. No `WebFetch`, no network calls. Read them with the `Read` tool from the absolute paths below.
+
+---
+
+## Skill Directory
+
+This skill's directory is:
+`{{SKILL_DIR}}/`
+
+All best-practice documents are bundled under:
+`{{SKILL_DIR}}/resources/`
+
+---
+
+## Fetch Protocol
+
+For every document you need: use the `Read` tool on the absolute path from the table below. That's it. No network, no caching layer — the file is right there on disk.
+
+---
+
+## Document Map — Bundled Resource Paths
+
+### 📁 Coding Principles (BASELINE — applies to every Python task)
+
+Folder: `{{SKILL_DIR}}/resources/coding-principles/`
+
+**Quick Index — what each file teaches (read before deciding which to load):**
+
+| # | File | What it teaches (1-liner) |
+|---|---|---|
+| 01 | `01-design-principles-and-patterns.md` | SOLID, DRY, KISS, YAGNI in Python terms + creational/structural/behavioral patterns |
+| 02 | `02-clean-architecture.md` | Layered + Hexagonal (Ports & Adapters) — module boundaries and dependency direction |
+| 03 | `03-project-structure.md` | Repository layout for a single Python service — folders, modules, src layout |
+| 04 | `04-code-quality-and-style.md` | PEP 8 naming, layout rules, readability — the everyday style baseline |
+| 05 | `05-testing-and-ci-cd.md` | Test pyramid, pytest patterns, unit-test examples, CI/CD discipline |
+| 06 | `06-configuration-logging-security.md` | Pydantic settings, env management, structured logging, secrets handling |
+| 07 | `07-api-design.md` | Resource-oriented URLs, REST conventions, versioning, errors |
+| 08 | `08-ddd-and-data-modeling.md` | DDD entities, value objects, aggregates — domain modeling |
+| 09 | `09-performance-and-scalability.md` | Async/sync boundaries, concurrency, caching, perf optimization |
+| 10 | `10-deployment-and-operations.md` | Kubernetes-friendly service design, deployment ops |
+| 11 | `11-distributed-systems.md` | Sagas, Outbox, event-driven patterns, messaging |
+| 12 | `12-evolution-and-practices.md` | Git workflow, branching, team practices, evolving the codebase |
+
+| Topic Keywords | Resource Path |
+|---|---|
+| SOLID, design principles, patterns, DRY, KISS, YAGNI | `{{SKILL_DIR}}/resources/coding-principles/01-design-principles-and-patterns.md` |
+| clean architecture, hexagonal, layered, ports adapters | `{{SKILL_DIR}}/resources/coding-principles/02-clean-architecture.md` |
+| project structure, folder layout, modules, src layout | `{{SKILL_DIR}}/resources/coding-principles/03-project-structure.md` |
+| code quality, naming, style, PEP8, linting, readability | `{{SKILL_DIR}}/resources/coding-principles/04-code-quality-and-style.md` |
+| testing, pytest, CI/CD, coverage, mocking, test pyramid | `{{SKILL_DIR}}/resources/coding-principles/05-testing-and-ci-cd.md` |
+| config, logging, secrets, env vars, security, pydantic settings | `{{SKILL_DIR}}/resources/coding-principles/06-configuration-logging-security.md` |
+| API design, REST, endpoints, versioning, resource URLs | `{{SKILL_DIR}}/resources/coding-principles/07-api-design.md` |
+| DDD, domain model, entities, value objects, aggregates | `{{SKILL_DIR}}/resources/coding-principles/08-ddd-and-data-modeling.md` |
+| performance, caching, async, scalability, concurrency | `{{SKILL_DIR}}/resources/coding-principles/09-performance-and-scalability.md` |
+| deployment, Docker, ops, infra, kubernetes, k8s | `{{SKILL_DIR}}/resources/coding-principles/10-deployment-and-operations.md` |
+| distributed systems, queues, events, messaging, saga, outbox | `{{SKILL_DIR}}/resources/coding-principles/11-distributed-systems.md` |
+| evolution, refactoring, tech debt, git workflow, branching | `{{SKILL_DIR}}/resources/coding-principles/12-evolution-and-practices.md` |
+
+
+### 📁 Tech Patterns
+
+Folder: `{{SKILL_DIR}}/resources/tech-patterns/`
+
+| Topic Keywords | Resource Path |
+|---|---|
+| FastAPI, lifespan, middleware, CORS, health | `{{SKILL_DIR}}/resources/tech-patterns/FastAPI-Production-Patterns.md` |
+| LangGraph, StateGraph, conditional edges, agent | `{{SKILL_DIR}}/resources/tech-patterns/LangGraph-Agent-Architecture.md` |
+| langgraph, checkpointer, RemoveMessage | `{{SKILL_DIR}}/resources/tech-patterns/Langgraph.md` |
+| LangChain, langchain, MCP adapter, Bedrock tools | `{{SKILL_DIR}}/resources/tech-patterns/Langchain.md` |
+| Langfuse, tracing, callbacks, observability | `{{SKILL_DIR}}/resources/tech-patterns/Langfuse.md` |
+| AWS Bedrock, aiobotocore, converse API, Claude | `{{SKILL_DIR}}/resources/tech-patterns/AWS-Bedrock-Async-Client-Patterns.md` |
+| Docker, multi-stage, uv, non-root, build | `{{SKILL_DIR}}/resources/tech-patterns/Docker-Python-MultiStage-Patterns.md` |
+| MCP tools, tool integration, discovery, TTL | `{{SKILL_DIR}}/resources/tech-patterns/MCP-Tool-Integration-Patterns.md` |
+| Postgres, psycopg3, connection pool, keepalive | `{{SKILL_DIR}}/resources/tech-patterns/Postgress.md` |
+| project structure, config-service, service driven | `{{SKILL_DIR}}/resources/tech-patterns/Project-structure-config-service-driven.md` |
+| Prometheus, metrics, histogram, observability | `{{SKILL_DIR}}/resources/tech-patterns/Prometheus-Observability-Patterns.md` |
+| Pydantic, BaseSettings, dynamic config, env | `{{SKILL_DIR}}/resources/tech-patterns/Pydantic-Settings-Dynamic-Config.md` |
+| S3, config manager, TTL cache, fallback | `{{SKILL_DIR}}/resources/tech-patterns/S3-Dynamic-Config-Manager.md` |
+
+
+### 📁 Design Systems
+
+Folder: `{{SKILL_DIR}}/resources/design-systems/`
+
+| Topic Keywords | Resource Path |
+|---|---|
+| Glass Studio, warm UI, SaaS, indigo, Jakarta Sans | `{{SKILL_DIR}}/resources/design-systems/glass-studio-design-system.md` |
+| Sharp dashboard, dark UI, analytics, sidebar | `{{SKILL_DIR}}/resources/design-systems/sharp-dashboard-design-system.md` |
+
+
+---
+
+## Step-by-Step Execution Instructions
+
+When this skill is triggered, follow these steps precisely:
+
+### Step 1 — Identify needed documents (Smart Loadout)
+
+Don't blindly load all 12 principle files. Use this tiered loadout:
+
+**Tier 0 — Baseline (always load for any Python coding/review task):**
+- `01-design-principles-and-patterns.md` — SOLID/DRY/KISS/YAGNI
+- `04-code-quality-and-style.md` — naming and style
+
+**Tier 1 — On-demand, by keyword (add to baseline when the task matches):**
+
+| If the request involves… | Add these principle files |
+|---|---|
+| architecture, layering, boundaries, refactor | `02-clean-architecture.md` |
+| repo layout, new project, folder structure | `03-project-structure.md` |
+| tests, pytest, coverage, CI/CD | `05-testing-and-ci-cd.md` |
+| config, env vars, secrets, logging, security | `06-configuration-logging-security.md` |
+| API, REST endpoint, route, versioning | `07-api-design.md` |
+| domain model, entities, aggregates, DDD | `08-ddd-and-data-modeling.md` |
+| performance, async, concurrency, caching | `09-performance-and-scalability.md` |
+| deployment, Docker, k8s, ops, infra | `10-deployment-and-operations.md` |
+| messaging, events, queues, saga, distributed | `11-distributed-systems.md` |
+| refactor, tech debt, git, branching, team workflow | `12-evolution-and-practices.md` |
+
+**Tier 2 — Full audit (load all 01–12):**
+Only when the user explicitly asks for a full review, complete audit, or says
+"check against all my standards" / "review against every principle".
+
+**Tech patterns:** load the file(s) matching the stack in use (FastAPI, LangGraph, Bedrock, etc.). These are *additive* to the principle baseline — never a replacement.
+
+**Design systems:** load the matching file for UI/frontend tasks.
+
+### Step 2 — Load documents (Read from disk)
+
+For each document identified, `Read` the absolute path from the tables above.
+
+No network calls. The files are bundled with the skill — guaranteed to be present.
+
+### Step 3 — Apply the knowledge
+With the loaded document(s) in context:
+- When **writing new code**: follow the patterns, naming, structure, and idioms exactly
+- When **reviewing code**: flag any deviation from the standards and suggest the correct pattern
+- When **designing architecture**: apply the relevant architectural principles
+- Always prefer the pattern shown in the docs over generic alternatives
+- Reproduce exact code patterns from the docs where applicable (variable names, decorators, error handling style, etc.)
+
+### Step 4 — Cite principles inline AND summarize at the end (required)
+
+Visibility matters — the user wants to *see* which principle drove each decision.
+
+**Inline (during the response):** when a recommendation comes from a specific file, name it.
+- ✅ "Renamed `getUserData` → `get_user_data` (PEP 8 — `04-code-quality-and-style.md`)."
+- ✅ "Split the service into a domain + adapter layer (Hexagonal — `02-clean-architecture.md`)."
+- ✅ "Using `BaseSettings` for env loading (`06-configuration-logging-security.md`)."
+- ❌ Don't just say "following best practice" — name the file.
+
+**End-of-response summary:** finish with one line listing every file applied, e.g.
+`Applied: 01-design-principles-and-patterns, 04-code-quality-and-style, 07-api-design, FastAPI-Production-Patterns`
+
+If a baseline file was loaded but no rule from it actually fired, it's fine to omit it from the summary.
+
+---
+
+## Updating Bundled Content
+
+To update best-practice content for v2:
+
+1. Edit the source file in the Obsidian vault, or directly in `resources/` inside this repo
+2. If edited in the vault, copy the changed file into `skills/best-practices-v2/resources/<category>/`
+3. Commit the change
+4. Re-run `make install` (or the curl one-liner) to refresh the installed skill
+
+Unlike v1, there is no gist round-trip — the repo is the source of truth.
+
+---
+
+## Trigger Examples
+
+These phrases should activate this skill:
+- "write a FastAPI endpoint following my standards (v2)"
+- "review this code against my best practices v2"
+- "use bundled best practices"
+- "apply my patterns to this service"
+- "build this with Glass Studio design system"
+- "is this code production ready by my standards?"

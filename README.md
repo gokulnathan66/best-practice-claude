@@ -4,7 +4,12 @@
 
 Covers Python, FastAPI, LangGraph, LangChain, AWS Bedrock, Docker, MCP tools, Postgres, S3, Prometheus, Pydantic, and two frontend design systems (Glass Studio, Sharp Dashboard).
 
-Content lives in GitHub Gists — the skill fetches the relevant doc on first use and caches it locally.
+Two flavors, both installed by `make install`:
+
+- **`best-practices` (v1)** — content lives in GitHub Gists; the skill fetches the relevant doc directly from the gist on each use, so gist updates take effect immediately.
+- **`best-practices-v2`** — content is bundled as files inside the skill (`resources/coding-principles/`, `resources/tech-patterns/`, `resources/design-systems/`). No network at runtime; the repo is the source of truth.
+
+The curl one-liner installs v1 only. Clone + `make install` installs both.
 
 ---
 
@@ -77,13 +82,15 @@ make uninstall
 
 ---
 
-## What's in the gists?
+## What's in the gists / bundled resources?
 
-| Gist | Contents |
+| Category | Contents |
 |---|---|
 | Coding principles | 12 docs: SOLID, clean architecture, project structure, code quality, testing, config/logging, API design, DDD, performance, deployment, distributed systems, evolution |
 | Tech patterns | FastAPI, LangGraph, LangChain, Langfuse, AWS Bedrock, Docker multi-stage, MCP tools, Postgres, project structure, Prometheus, Pydantic, S3 |
 | Design systems | Glass Studio (warm SaaS UI), Sharp Dashboard (dark analytics UI) |
+
+v1 reads these from gists; v2 reads them from `skills/best-practices-v2/resources/`.
 
 ---
 
