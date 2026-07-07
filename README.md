@@ -7,7 +7,7 @@ Covers Python, FastAPI, LangGraph, LangChain, AWS Bedrock, Docker, MCP tools, Po
 Two flavors, both installed by `make install`:
 
 - **`best-practices` (v1)** — content lives in GitHub Gists; the skill fetches the relevant doc directly from the gist on each use, so gist updates take effect immediately.
-- **`best-practices-v2`** — content is bundled as files inside the skill (`resources/coding-principles/`, `resources/tech-patterns/`, `resources/design-systems/`). No network at runtime; the repo is the source of truth.
+- **`best-practices-v2`** — content is bundled as files inside the skill (`resources/coding-principles/`, `resources/tech-patterns/`, `resources/design-systems/`). Local Read by default for speed; WebFetch fallback to gists for latest updates when requested.
 
 The curl one-liner installs v1 only. Clone + `make install` installs both.
 
@@ -90,7 +90,7 @@ make uninstall
 | Tech patterns | FastAPI, LangGraph, LangChain, Langfuse, AWS Bedrock, Docker multi-stage, MCP tools, Postgres, project structure, Prometheus, Pydantic, S3 |
 | Design systems | Glass Studio (warm SaaS UI), Sharp Dashboard (dark analytics UI) |
 
-v1 reads these from gists; v2 reads them from `skills/best-practices-v2/resources/`.
+v1 reads these from gists; v2 reads them from `skills/best-practices-v2/resources/` with WebFetch fallback to gists.
 
 ---
 

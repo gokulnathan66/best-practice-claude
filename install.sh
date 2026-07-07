@@ -60,13 +60,19 @@ echo "✅  best-practices (v1, gist-backed) installed to $SKILL_DIR"
 if $V2_SUPPORTED && [[ -f "$TEMPLATE_V2" && -d "$RESOURCES_V2" ]]; then
   mkdir -p "$SKILL_DIR_V2"
 
-  sed -e "s|{{SKILL_DIR}}|$SKILL_DIR_V2|g" "$TEMPLATE_V2" > "$SKILL_DIR_V2/SKILL.md"
+  sed \
+    -e "s|{{SKILL_DIR}}|$SKILL_DIR_V2|g" \
+    -e "s|{{GIST_CODING_PRINCIPLES}}|$GIST_CODING|g" \
+    -e "s|{{GIST_TECH_PATTERNS}}|$GIST_TECH|g" \
+    -e "s|{{GIST_DESIGN_SYSTEMS}}|$GIST_DESIGN|g" \
+    -e "s|{{GITHUB_USER}}|$GITHUB_USER|g" \
+    "$TEMPLATE_V2" > "$SKILL_DIR_V2/SKILL.md"
 
   # Copy bundled resources (refresh each install — safe to overwrite).
   rm -rf "$SKILL_DIR_V2/resources"
   cp -R "$RESOURCES_V2" "$SKILL_DIR_V2/resources"
 
-  echo "✅  best-practices-v2 (bundled) installed to $SKILL_DIR_V2"
+  echo "✅  best-practices-v2 (bundled + WebFetch) installed to $SKILL_DIR_V2"
 else
   echo "ℹ️   v2 (bundled) skipped — requires a full repo checkout (git clone + make install)"
 fi

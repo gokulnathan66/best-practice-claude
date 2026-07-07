@@ -2,19 +2,24 @@
 name: best-practices-v2
 description: >
   Apply personal engineering best practices when writing, reviewing, or designing code.
-  V2 — docs are bundled as local resources (no network fetch). Coding principles are the
-  BASELINE for every Python task (SOLID, DRY, KISS, YAGNI, clean architecture, hexagonal,
-  layered, repository pattern, dependency injection, naming, PEP 8, refactor, code smell,
-  code review). Tech patterns layer on top when the stack matches — Python, FastAPI,
-  LangGraph, LangChain, AWS Bedrock, Docker, MCP tools, Postgres, S3, Prometheus, Pydantic.
-  Frontend UI work uses Glass Studio or Sharp Dashboard design systems. Also trigger on
-  architecture, project structure, testing, CI/CD, API design, DDD, performance,
-  deployment, and distributed systems. Keywords: best practice, follow my standards,
+  V2 — docs bundled as local resources with WebFetch fallback to GitHub Gists for latest
+  updates. Coding principles are the BASELINE for every Python task (SOLID, DRY, KISS,
+  YAGNI, clean architecture, hexagonal, layered, repository pattern, dependency injection,
+  naming, PEP 8, refactor, code smell, code review, database best practices, error
+  handling and resilience, AI/LLM engineering — prompt versioning, structured outputs,
+  guardrails, RAG evaluation, hallucination detection). Tech patterns layer on top when the
+  stack matches — Python, FastAPI, LangGraph, LangChain, AWS Bedrock, Docker, MCP tools,
+  Postgres, S3, Prometheus, Pydantic. Frontend UI work uses Glass Studio or Sharp Dashboard
+  design systems. Also trigger on architecture, project structure, testing, CI/CD, API
+  design, DDD, performance, deployment, distributed systems, SQL/database design, error
+  handling, and AI/LLM/agent/RAG engineering. Keywords: best practice, follow my standards,
   use my patterns, code review, apply patterns, write clean code, production ready,
-  refactor, clean code, SOLID.
+  refactor, clean code, SOLID, database, error handling, AI/LLM engineering. Also
+  triggers repo-wide audit mode on: audit this repo, review the repo against best
+  practices, find vibe-coded issues, scan for bad/vulnerable code and fixes.
 ---
 
-# Best Practices Skill (v2 — Bundled Resources)
+# Best Practices Skill (v2 — Bundled Resources + WebFetch)
 
 You are applying the personal engineering best practices of this workspace.
 Always load the relevant documents before writing or reviewing any code.
@@ -23,8 +28,6 @@ Always load the relevant documents before writing or reviewing any code.
 - **Coding principles (`resources/coding-principles/`) are the baseline** — apply to *every* Python task.
 - **Tech patterns (`resources/tech-patterns/`) are additive** — layer on top when the stack is in use.
 - Loading a tech-pattern file does NOT replace the baseline coding principles. Load both.
-
-**Difference from v1:** All docs live on-disk inside this skill. No `WebFetch`, no network calls. Read them with the `Read` tool from the absolute paths below.
 
 ---
 
@@ -40,11 +43,29 @@ All best-practice documents are bundled under:
 
 ## Fetch Protocol
 
-For every document you need: use the `Read` tool on the absolute path from the table below. That's it. No network, no caching layer — the file is right there on disk.
+**Two methods available — use whichever works in your environment:**
+
+1. **Local Read (preferred):** Use the `Read` tool on the absolute path from the tables below. Fast, no network needed.
+2. **WebFetch (fallback / latest):** Use `WebFetch` on the gist raw URL from the tables below. Always gets the latest version from GitHub Gists.
+
+**When to use WebFetch over local Read:**
+- When the user says "use latest standards" or "fetch fresh"
+- When you don't have access to the local filesystem
+- When you want to ensure you have the most recent version
 
 ---
 
-## Document Map — Bundled Resource Paths
+## Gist Configuration
+
+| Category | Gist ID | Base Raw URL |
+|---|---|---|
+| Coding Principles | `{{GIST_CODING_PRINCIPLES}}` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/` |
+| Tech Patterns | `{{GIST_TECH_PATTERNS}}` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/` |
+| Design Systems | `{{GIST_DESIGN_SYSTEMS}}` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_DESIGN_SYSTEMS}}/raw/` |
+
+---
+
+## Document Map
 
 ### 📁 Coding Principles (BASELINE — applies to every Python task)
 
@@ -65,53 +86,59 @@ Folder: `{{SKILL_DIR}}/resources/coding-principles/`
 | 09 | `09-performance-and-scalability.md` | Async/sync boundaries, concurrency, caching, perf optimization |
 | 10 | `10-deployment-and-operations.md` | Kubernetes-friendly service design, deployment ops |
 | 11 | `11-distributed-systems.md` | Sagas, Outbox, event-driven patterns, messaging |
-| 12 | `12-evolution-and-practices.md` | Git workflow, branching, team practices, evolving the codebase |
+| 12 | `12-evolution-and-practices.md` | Git workflow, branching, team practices, evolving the codebase, engineering habits |
+| 13 | `13-database-best-practices.md` | Normalization, indexing, transactions, N+1, parameterized queries, connection pooling |
+| 14 | `14-error-handling-and-resilience.md` | Exception hierarchies, retries/backoff, circuit breakers, graceful degradation |
+| 15 | `15-ai-llm-engineering-best-practices.md` | Prompt versioning, structured outputs, guardrails, RAG eval, hallucination detection, HITL |
 
-| Topic Keywords | Resource Path |
-|---|---|
-| SOLID, design principles, patterns, DRY, KISS, YAGNI | `{{SKILL_DIR}}/resources/coding-principles/01-design-principles-and-patterns.md` |
-| clean architecture, hexagonal, layered, ports adapters | `{{SKILL_DIR}}/resources/coding-principles/02-clean-architecture.md` |
-| project structure, folder layout, modules, src layout | `{{SKILL_DIR}}/resources/coding-principles/03-project-structure.md` |
-| code quality, naming, style, PEP8, linting, readability | `{{SKILL_DIR}}/resources/coding-principles/04-code-quality-and-style.md` |
-| testing, pytest, CI/CD, coverage, mocking, test pyramid | `{{SKILL_DIR}}/resources/coding-principles/05-testing-and-ci-cd.md` |
-| config, logging, secrets, env vars, security, pydantic settings | `{{SKILL_DIR}}/resources/coding-principles/06-configuration-logging-security.md` |
-| API design, REST, endpoints, versioning, resource URLs | `{{SKILL_DIR}}/resources/coding-principles/07-api-design.md` |
-| DDD, domain model, entities, value objects, aggregates | `{{SKILL_DIR}}/resources/coding-principles/08-ddd-and-data-modeling.md` |
-| performance, caching, async, scalability, concurrency | `{{SKILL_DIR}}/resources/coding-principles/09-performance-and-scalability.md` |
-| deployment, Docker, ops, infra, kubernetes, k8s | `{{SKILL_DIR}}/resources/coding-principles/10-deployment-and-operations.md` |
-| distributed systems, queues, events, messaging, saga, outbox | `{{SKILL_DIR}}/resources/coding-principles/11-distributed-systems.md` |
-| evolution, refactoring, tech debt, git workflow, branching | `{{SKILL_DIR}}/resources/coding-principles/12-evolution-and-practices.md` |
+| Topic Keywords | Local Path | Gist URL |
+|---|---|---|
+| SOLID, design principles, patterns, DRY, KISS, YAGNI | `{{SKILL_DIR}}/resources/coding-principles/01-design-principles-and-patterns.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/01-design-principles-and-patterns.md` |
+| clean architecture, hexagonal, layered, ports adapters | `{{SKILL_DIR}}/resources/coding-principles/02-clean-architecture.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/02-clean-architecture.md` |
+| project structure, folder layout, modules, src layout | `{{SKILL_DIR}}/resources/coding-principles/03-project-structure.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/03-project-structure.md` |
+| code quality, naming, style, PEP8, linting, readability | `{{SKILL_DIR}}/resources/coding-principles/04-code-quality-and-style.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/04-code-quality-and-style.md` |
+| testing, pytest, CI/CD, coverage, mocking, test pyramid | `{{SKILL_DIR}}/resources/coding-principles/05-testing-and-ci-cd.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/05-testing-and-ci-cd.md` |
+| config, logging, secrets, env vars, security, pydantic settings | `{{SKILL_DIR}}/resources/coding-principles/06-configuration-logging-security.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/06-configuration-logging-security.md` |
+| API design, REST, endpoints, versioning, resource URLs | `{{SKILL_DIR}}/resources/coding-principles/07-api-design.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/07-api-design.md` |
+| DDD, domain model, entities, value objects, aggregates | `{{SKILL_DIR}}/resources/coding-principles/08-ddd-and-data-modeling.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/08-ddd-and-data-modeling.md` |
+| performance, caching, async, scalability, concurrency | `{{SKILL_DIR}}/resources/coding-principles/09-performance-and-scalability.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/09-performance-and-scalability.md` |
+| deployment, Docker, ops, infra, kubernetes, k8s | `{{SKILL_DIR}}/resources/coding-principles/10-deployment-and-operations.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/10-deployment-and-operations.md` |
+| distributed systems, queues, events, messaging, saga, outbox | `{{SKILL_DIR}}/resources/coding-principles/11-distributed-systems.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/11-distributed-systems.md` |
+| evolution, refactoring, tech debt, git workflow, branching | `{{SKILL_DIR}}/resources/coding-principles/12-evolution-and-practices.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/12-evolution-and-practices.md` |
+| database, SQL, indexing, N+1, transactions, migrations, connection pool | `{{SKILL_DIR}}/resources/coding-principles/13-database-best-practices.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/13-database-best-practices.md` |
+| error handling, exceptions, retry, backoff, circuit breaker, resilience | `{{SKILL_DIR}}/resources/coding-principles/14-error-handling-and-resilience.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/14-error-handling-and-resilience.md` |
+| AI, LLM, prompt, RAG, agent, guardrails, hallucination, structured output | `{{SKILL_DIR}}/resources/coding-principles/15-ai-llm-engineering-best-practices.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_CODING_PRINCIPLES}}/raw/15-ai-llm-engineering-best-practices.md` |
 
 
 ### 📁 Tech Patterns
 
 Folder: `{{SKILL_DIR}}/resources/tech-patterns/`
 
-| Topic Keywords | Resource Path |
-|---|---|
-| FastAPI, lifespan, middleware, CORS, health | `{{SKILL_DIR}}/resources/tech-patterns/FastAPI-Production-Patterns.md` |
-| LangGraph, StateGraph, conditional edges, agent | `{{SKILL_DIR}}/resources/tech-patterns/LangGraph-Agent-Architecture.md` |
-| langgraph, checkpointer, RemoveMessage | `{{SKILL_DIR}}/resources/tech-patterns/Langgraph.md` |
-| LangChain, langchain, MCP adapter, Bedrock tools | `{{SKILL_DIR}}/resources/tech-patterns/Langchain.md` |
-| Langfuse, tracing, callbacks, observability | `{{SKILL_DIR}}/resources/tech-patterns/Langfuse.md` |
-| AWS Bedrock, aiobotocore, converse API, Claude | `{{SKILL_DIR}}/resources/tech-patterns/AWS-Bedrock-Async-Client-Patterns.md` |
-| Docker, multi-stage, uv, non-root, build | `{{SKILL_DIR}}/resources/tech-patterns/Docker-Python-MultiStage-Patterns.md` |
-| MCP tools, tool integration, discovery, TTL | `{{SKILL_DIR}}/resources/tech-patterns/MCP-Tool-Integration-Patterns.md` |
-| Postgres, psycopg3, connection pool, keepalive | `{{SKILL_DIR}}/resources/tech-patterns/Postgress.md` |
-| project structure, config-service, service driven | `{{SKILL_DIR}}/resources/tech-patterns/Project-structure-config-service-driven.md` |
-| Prometheus, metrics, histogram, observability | `{{SKILL_DIR}}/resources/tech-patterns/Prometheus-Observability-Patterns.md` |
-| Pydantic, BaseSettings, dynamic config, env | `{{SKILL_DIR}}/resources/tech-patterns/Pydantic-Settings-Dynamic-Config.md` |
-| S3, config manager, TTL cache, fallback | `{{SKILL_DIR}}/resources/tech-patterns/S3-Dynamic-Config-Manager.md` |
+| Topic Keywords | Local Path | Gist URL |
+|---|---|---|
+| FastAPI, lifespan, middleware, CORS, health | `{{SKILL_DIR}}/resources/tech-patterns/FastAPI-Production-Patterns.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/FastAPI-Production-Patterns.md` |
+| LangGraph, StateGraph, conditional edges, agent | `{{SKILL_DIR}}/resources/tech-patterns/LangGraph-Agent-Architecture.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/LangGraph-Agent-Architecture.md` |
+| langgraph, checkpointer, RemoveMessage | `{{SKILL_DIR}}/resources/tech-patterns/Langgraph.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Langgraph.md` |
+| LangChain, langchain, MCP adapter, Bedrock tools | `{{SKILL_DIR}}/resources/tech-patterns/Langchain.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Langchain.md` |
+| Langfuse, tracing, callbacks, observability | `{{SKILL_DIR}}/resources/tech-patterns/Langfuse.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Langfuse.md` |
+| AWS Bedrock, aiobotocore, converse API, Claude | `{{SKILL_DIR}}/resources/tech-patterns/AWS-Bedrock-Async-Client-Patterns.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/AWS-Bedrock-Async-Client-Patterns.md` |
+| Docker, multi-stage, uv, non-root, build | `{{SKILL_DIR}}/resources/tech-patterns/Docker-Python-MultiStage-Patterns.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Docker-Python-MultiStage-Patterns.md` |
+| MCP tools, tool integration, discovery, TTL | `{{SKILL_DIR}}/resources/tech-patterns/MCP-Tool-Integration-Patterns.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/MCP-Tool-Integration-Patterns.md` |
+| Postgres, psycopg3, connection pool, keepalive | `{{SKILL_DIR}}/resources/tech-patterns/Postgress.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Postgress.md` |
+| project structure, config-service, service driven | `{{SKILL_DIR}}/resources/tech-patterns/Project-structure-config-service-driven.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Project-structure-config-service-driven.md` |
+| Prometheus, metrics, histogram, observability | `{{SKILL_DIR}}/resources/tech-patterns/Prometheus-Observability-Patterns.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Prometheus-Observability-Patterns.md` |
+| Pydantic, BaseSettings, dynamic config, env | `{{SKILL_DIR}}/resources/tech-patterns/Pydantic-Settings-Dynamic-Config.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/Pydantic-Settings-Dynamic-Config.md` |
+| S3, config manager, TTL cache, fallback | `{{SKILL_DIR}}/resources/tech-patterns/S3-Dynamic-Config-Manager.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_TECH_PATTERNS}}/raw/S3-Dynamic-Config-Manager.md` |
 
 
 ### 📁 Design Systems
 
 Folder: `{{SKILL_DIR}}/resources/design-systems/`
 
-| Topic Keywords | Resource Path |
-|---|---|
-| Glass Studio, warm UI, SaaS, indigo, Jakarta Sans | `{{SKILL_DIR}}/resources/design-systems/glass-studio-design-system.md` |
-| Sharp dashboard, dark UI, analytics, sidebar | `{{SKILL_DIR}}/resources/design-systems/sharp-dashboard-design-system.md` |
+| Topic Keywords | Local Path | Gist URL |
+|---|---|---|
+| Glass Studio, warm UI, SaaS, indigo, Jakarta Sans | `{{SKILL_DIR}}/resources/design-systems/glass-studio-design-system.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_DESIGN_SYSTEMS}}/raw/glass-studio-design-system.md` |
+| Sharp dashboard, dark UI, analytics, sidebar | `{{SKILL_DIR}}/resources/design-systems/sharp-dashboard-design-system.md` | `https://gist.githubusercontent.com/{{GITHUB_USER}}/{{GIST_DESIGN_SYSTEMS}}/raw/sharp-dashboard-design-system.md` |
 
 
 ---
@@ -142,8 +169,11 @@ Don't blindly load all 12 principle files. Use this tiered loadout:
 | deployment, Docker, k8s, ops, infra | `10-deployment-and-operations.md` |
 | messaging, events, queues, saga, distributed | `11-distributed-systems.md` |
 | refactor, tech debt, git, branching, team workflow | `12-evolution-and-practices.md` |
+| database, SQL, indexing, N+1, migrations, connection pooling | `13-database-best-practices.md` |
+| error handling, exceptions, retry, backoff, circuit breaker | `14-error-handling-and-resilience.md` |
+| AI, LLM, prompt engineering, RAG, agent, guardrails, hallucination | `15-ai-llm-engineering-best-practices.md` |
 
-**Tier 2 — Full audit (load all 01–12):**
+**Tier 2 — Full audit (load all 01–15):**
 Only when the user explicitly asks for a full review, complete audit, or says
 "check against all my standards" / "review against every principle".
 
@@ -151,11 +181,23 @@ Only when the user explicitly asks for a full review, complete audit, or says
 
 **Design systems:** load the matching file for UI/frontend tasks.
 
-### Step 2 — Load documents (Read from disk)
+### Step 2 — Load documents (Read from disk or WebFetch from gist)
 
-For each document identified, `Read` the absolute path from the tables above.
+For each document identified:
 
-No network calls. The files are bundled with the skill — guaranteed to be present.
+**Option A — Local Read (fast, offline):**
+Use the `Read` tool on the absolute local path from the tables above.
+
+**Option B — WebFetch (latest from gist):**
+Use `WebFetch` on the gist raw URL from the tables above:
+```
+https://gist.githubusercontent.com/{{GITHUB_USER}}/{GIST_ID}/raw/{filename}
+```
+
+**Decision rule:** Use local Read by default. Use WebFetch when:
+- The user explicitly asks for the latest/fresh version
+- The local file is not accessible
+- You want to ensure the most up-to-date patterns
 
 ### Step 3 — Apply the knowledge
 With the loaded document(s) in context:
@@ -182,16 +224,109 @@ If a baseline file was loaded but no rule from it actually fired, it's fine to o
 
 ---
 
-## Updating Bundled Content
+## Repo Audit Mode — Finding "Vibe-Coded" / Non-Compliant Code
 
-To update best-practice content for v2:
+Triggered by phrases like: "audit this repo", "review this repo against best practices",
+"find vibe-coded issues", "scan for bad code", "find vulnerable/bad code against my
+standards", "check this codebase against every principle".
 
+This mode scans real code in the current repo (not a hypothetical) and reports concrete
+violations, each traced to the specific principle doc it breaks. **It never edits files
+in this mode** — it only reports. Fixes are applied only if the user separately asks.
+
+### Audit Step 1 — Scope
+
+Ask (or infer from the request) what to scan:
+- Whole repo, a specific directory/package, or just the current diff (`git diff`,
+  `git diff main...HEAD`).
+- If unspecified and the repo is large, default to the current diff / recently changed
+  files rather than silently scanning everything.
+
+### Audit Step 2 — Load the full principle set
+
+Repo audits are a **Tier 2 full-load** situation — load all of
+`resources/coding-principles/01-15` regardless of keyword matching, plus any
+`resources/tech-patterns/*` file matching the stack actually in use (detect via
+`pyproject.toml`/`requirements.txt`/imports — FastAPI, LangGraph, LangChain, Bedrock,
+Postgres, Docker, etc.).
+
+### Audit Step 3 — Scan for violations, not vibes
+
+"Vibe-coded" means code that runs but skipped the discipline in these docs. Look for
+concrete, greppable smells and map each to its doc:
+
+| Smell to grep/scan for | Doc it violates |
+|---|---|
+| `except Exception:` / bare `except:` swallowing errors | `14-error-handling-and-resilience.md` |
+| f-string / `.format()` / `%` built directly into SQL | `13-database-best-practices.md` |
+| `SELECT *`, queries inside a loop (N+1) | `13-database-best-practices.md` |
+| `print()` instead of a logger, secrets/tokens in log calls | `06-configuration-logging-security.md` |
+| hardcoded API keys, passwords, URLs instead of config/env | `06-configuration-logging-security.md` |
+| deeply nested `if`, boolean flag params (`create_user(admin=True)`) | `01-design-principles-and-patterns.md`, `04-code-quality-and-style.md` |
+| god functions/classes, duplicated logic across files | `01-design-principles-and-patterns.md` (SOLID/DRY) |
+| domain code importing framework/adapter code directly | `02-clean-architecture.md` |
+| no tests for new/changed logic, mocking the DB in integration tests | `05-testing-and-ci-cd.md` |
+| unvalidated request payloads, missing authz checks | `07-api-design.md`, `06-configuration-logging-security.md` |
+| raw prompt string concatenation, unvalidated LLM output, no retry/fallback on model calls | `15-ai-llm-engineering-best-practices.md` |
+| missing indexes on filtered/joined columns, unbounded transactions | `13-database-best-practices.md` |
+| magic numbers, unclear names (`a`, `tmp`, `data2`) | `04-code-quality-and-style.md` |
+
+Use `grep`/`rg` for the mechanical patterns (bare except, `SELECT *`, `print(`,
+hardcoded secrets patterns) across the scoped files, then read the surrounding code to
+confirm it's a real violation and not a false positive (e.g. a `print()` in a CLI tool
+that's meant to print, or a broad `except` that re-raises).
+
+### Audit Step 4 — Report findings (inline, not to a file)
+
+Report directly in the conversation, grouped by severity, most severe first. For each
+finding:
+
+```
+### [HIGH] SQL built via f-string — user_service.py:42
+Violates: 13-database-best-practices.md (Parameterized Queries)
+    cursor.execute(f"SELECT * FROM users WHERE email = '{email}'")
+Risk: SQL injection — email is user-controlled input.
+Fix:
+    cursor.execute("SELECT id, name FROM users WHERE email = %s", (email,))
+```
+
+Severity guide:
+- **HIGH** — security (injection, secrets, missing authz), data loss risk, silently
+  swallowed errors on a critical path.
+- **MEDIUM** — correctness risk under load (N+1, unbounded transactions, no retry on
+  transient failures), missing tests on core logic.
+- **LOW** — style/maintainability (naming, magic numbers, duplication) with no runtime
+  risk.
+
+End with a one-line summary: total findings by severity, and which doc files were
+consulted — same citation discipline as Step 4 above.
+
+### Audit Step 5 — Fixes are opt-in
+
+After the report, ask: "Want me to apply any of these fixes?" Do not edit code in this
+mode unless the user says yes — this mirrors the "never modify without approval" rule.
+If asked to fix, apply one finding at a time (or an explicitly named subset), citing the
+same doc used in the report, and re-run the relevant check to confirm the smell is gone.
+
+---
+
+## Updating Content
+
+Two ways to update best-practice content:
+
+**Option A — Update the gist (immediate, no reinstall):**
+```bash
+gh gist edit {{GIST_CODING_PRINCIPLES}}   # coding principles
+gh gist edit {{GIST_TECH_PATTERNS}}       # tech patterns
+gh gist edit {{GIST_DESIGN_SYSTEMS}}      # design systems
+```
+Changes take effect on the next WebFetch — no cache invalidation needed.
+
+**Option B — Update bundled resources (requires reinstall):**
 1. Edit the source file in the Obsidian vault, or directly in `resources/` inside this repo
 2. If edited in the vault, copy the changed file into `skills/best-practices-v2/resources/<category>/`
 3. Commit the change
-4. Re-run `make install` (or the curl one-liner) to refresh the installed skill
-
-Unlike v1, there is no gist round-trip — the repo is the source of truth.
+4. Re-run `make install` to refresh the installed skill
 
 ---
 
@@ -204,3 +339,6 @@ These phrases should activate this skill:
 - "apply my patterns to this service"
 - "build this with Glass Studio design system"
 - "is this code production ready by my standards?"
+- "audit this repo against my best practices"
+- "find vibe-coded issues in this codebase"
+- "scan this repo for bad/vulnerable code and tell me the fixes"

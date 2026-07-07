@@ -161,3 +161,39 @@ Tie it to DDD: each bounded context can be a Python package (or later a microser
 - [ ] New endpoints follow API contract guidelines (versioning, error shape, pagination).
 - [ ] Logging at INFO/WARN/ERROR is meaningful and not verbose.
 - [ ] Tests added/updated; CI green.
+
+---
+
+## Engineering Habits
+
+Daily habits compound faster than any single tool choice:
+
+- Follow a consistent style guide (PEP 8 for Python) and enforce it with automatic
+  formatters/linters (`ruff`, `black`) — never argue about style in review.
+- Refactor continuously as you touch code, rather than waiting for a dedicated
+  "cleanup sprint" that never gets scheduled.
+- Measure before optimizing — see `09-performance-and-scalability.md`.
+- Keep functions and modules focused; prefer explicit code over clever code.
+- Review others' code regularly, not just when asked.
+- Write tests alongside new features, not after.
+- Automate repetitive tasks (scripts, CLI commands — see the CLI Tools section in
+  `09-performance-and-scalability.md`).
+- Treat compiler/linter/type-checker warnings as signals to investigate, not noise
+  to suppress.
+
+**Progression for building production LLM systems** (associate → senior engineer):
+
+1. Clean Code (DRY, KISS, YAGNI, SOLID) — `01-design-principles-and-patterns.md`
+2. Git workflows and code review — this file
+3. Testing (unit, integration, end-to-end) — `05-testing-and-ci-cd.md`
+4. API and database design — `07-api-design.md`, `13-database-best-practices.md`
+5. Design patterns (Strategy, Factory, Adapter, Repository) — `01-design-principles-and-patterns.md`
+6. Clean Architecture and DDD — `02-clean-architecture.md`, `08-ddd-and-data-modeling.md`
+7. Distributed systems and cloud-native patterns — `11-distributed-systems.md`, `10-deployment-and-operations.md`
+8. AI/LLM engineering patterns (RAG, agents, evaluation, observability) — `15-ai-llm-engineering-best-practices.md`
+9. Performance optimization and security — `09-performance-and-scalability.md`, `06-configuration-logging-security.md`
+10. System design and software architecture — synthesize all of the above
+
+**Books worth reading:** Clean Code; Clean Architecture; The Pragmatic Programmer;
+Design Patterns (GoF); Refactoring; Designing Data-Intensive Applications;
+Domain-Driven Design.

@@ -1,7 +1,7 @@
 # Gist IDs for the three best-practice gist collections.
 # Fork this repo and change these values to point at your own gists.
 gists:
-  coding_principles: af85f17f835c12ff3fc6fffb9c644d29   # coding/ folder, files 01-12
+  coding_principles: af85f17f835c12ff3fc6fffb9c644d29   # coding/ folder, files 01-15
   tech_patterns:     1759b71583d786451527d5b36a05ddff   # FastAPI, LangGraph, Bedrock, Docker...
   design_systems:    713b772cd47b1fcd8fe79bc655535a58   # Glass Studio, Sharp Dashboard
 
