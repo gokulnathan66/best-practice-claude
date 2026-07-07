@@ -78,7 +78,7 @@ Folder: `{{SKILL_DIR}}/resources/coding-principles/`
 | 01 | `01-design-principles-and-patterns.md` | SOLID, DRY, KISS, YAGNI in Python terms + creational/structural/behavioral patterns |
 | 02 | `02-clean-architecture.md` | Layered + Hexagonal (Ports & Adapters) — module boundaries and dependency direction |
 | 03 | `03-project-structure.md` | Repository layout for a single Python service — folders, modules, src layout |
-| 04 | `04-code-quality-and-style.md` | PEP 8 naming, layout rules, readability — the everyday style baseline |
+| 04 | `04-code-quality-and-style.md` | PEP 8 naming, layout rules, readability, cross-file magic-string discriminators |
 | 05 | `05-testing-and-ci-cd.md` | Test pyramid, pytest patterns, unit-test examples, CI/CD discipline |
 | 06 | `06-configuration-logging-security.md` | Pydantic settings, env management, structured logging, secrets handling |
 | 07 | `07-api-design.md` | Resource-oriented URLs, REST conventions, versioning, errors |
@@ -234,6 +234,22 @@ This mode scans real code in the current repo (not a hypothetical) and reports c
 violations, each traced to the specific principle doc it breaks. **It never edits files
 in this mode** — it only reports. Fixes are applied only if the user separately asks.
 
+### Audit Step 0 — Check for an existing remediation/findings doc
+
+Before scanning anything, look for a living findings doc already in the repo (common
+locations: `docs/plans/*findings*`, `docs/plans/00XX-*.md`, `AUDIT.md`, `REVIEW.md`,
+`TODO-security.md`). Search with `grep -ril` for terms like "finding", "violation",
+"remediation" under `docs/` if no obvious file jumps out.
+
+- **If one exists:** this audit's job is to **diff against it, not restate it**. Load
+  the doc, treat every item already listed as "known" (don't re-report unless its
+  status changed — e.g., marked fixed but still present in code, or vice versa), and
+  only report *new* findings plus status changes on old ones. Append new findings to
+  that doc in its existing format rather than dumping a fresh inline report.
+- **If none exists:** proceed as a one-shot inline audit (Steps 1–6 below). Don't
+  create a new persistent doc unless the user asks for one — this stays inline per the
+  "report inline, not to a file" default.
+
 ### Audit Step 1 — Scope
 
 Ask (or infer from the request) what to scan:
@@ -250,7 +266,32 @@ Repo audits are a **Tier 2 full-load** situation — load all of
 `pyproject.toml`/`requirements.txt`/imports — FastAPI, LangGraph, LangChain, Bedrock,
 Postgres, Docker, etc.).
 
-### Audit Step 3 — Scan for violations, not vibes
+### Audit Step 3 — Fan out by lane, not just by layer
+
+For anything beyond a small diff, split the audit across parallel agents/passes
+instead of improvising a partition each time. Default lane recipe for a Tier-2 full
+audit — assign every lane explicitly so nothing falls between two layer-based lanes:
+
+1. **Security/config/secrets** — auth, input validation, hardcoded secrets, logging
+   hygiene (`06-configuration-logging-security.md`, `07-api-design.md`).
+2. **Architecture/SOLID/DRY** — layering violations, god objects, duplication
+   (`01-design-principles-and-patterns.md`, `02-clean-architecture.md`).
+3. **Database/performance** — N+1, missing indexes, unbounded transactions, raw SQL
+   (`13-database-best-practices.md`, `09-performance-and-scalability.md`).
+4. **AI/LLM** (only if the stack has it) — prompt handling, guardrails, model
+   fallback (`15-ai-llm-engineering-best-practices.md`).
+5. **Frontend/tech-stack specific** — matching tech-pattern docs for the stack in use.
+6. **Cross-cutting constants/discriminators + stale-artifact sweep** — this lane is
+   mandatory and distinct from the layer-based lanes above; it exists because
+   string-literal discriminators and dead files are cross-cutting and get silently
+   dropped when every other lane is scoped to one layer. This lane's job is exactly
+   Audit Step 4's magic-string clustering and Audit Step 5's existence check, run
+   across the *whole* scoped set rather than one subsystem.
+
+Adjust lane count/scope to repo size, but never drop lane 6 — it's the lane most
+likely to be skipped when a fan-out is improvised ad hoc.
+
+### Audit Step 4 — Scan for violations, not vibes
 
 "Vibe-coded" means code that runs but skipped the discipline in these docs. Look for
 concrete, greppable smells and map each to its doc:
@@ -269,14 +310,41 @@ concrete, greppable smells and map each to its doc:
 | unvalidated request payloads, missing authz checks | `07-api-design.md`, `06-configuration-logging-security.md` |
 | raw prompt string concatenation, unvalidated LLM output, no retry/fallback on model calls | `15-ai-llm-engineering-best-practices.md` |
 | missing indexes on filtered/joined columns, unbounded transactions | `13-database-best-practices.md` |
-| magic numbers, unclear names (`a`, `tmp`, `data2`) | `04-code-quality-and-style.md` |
+| magic *numbers*, unclear names (`a`, `tmp`, `data2`) | `04-code-quality-and-style.md` |
+| magic *strings* reused as a discriminator/key across ≥3 files (dict key, `.method("literal")` first-arg, switch/match on a bare string) | `04-code-quality-and-style.md` |
+
+**Magic-number and magic-string smells are two different search shapes — run both:**
+- Magic numbers: single-file grep for bare numeric literals outside constants.
+- Magic strings as discriminators: cross-file clustering — grep every call site of the
+  form `X.method("literal", ...)` or `dict["literal"]` / `dict.get("literal")`, group
+  the results by literal value, and flag any literal that (a) appears in **3 or more
+  files** and (b) has **no shared enum/constant/type backing it**. This is the pattern
+  that a single-file "magic numbers" grep will never surface, because the smell is the
+  *cross-file reuse*, not any one occurrence.
+
+**Check before flagging a magic string — don't report type-safe literals:** before
+reporting a string-literal finding, grep for whether a type already constrains it (a
+TS union type, an `Enum`, a `Literal[...]`, a Pydantic enum field). If the literal is a
+member of an already-declared union/enum, it's **compile-time safe and cleared, not a
+finding** — the risk this smell targets is an *ungoverned* bare string (Python `str`
+param, untyped JS string), not a value that a type checker already constrains. Only
+report the ones with no backing type.
+
+**Verify the file still exists before citing it — especially for semantic-search
+results:** if a finding came from a vector/semantic-search index (CCE, embeddings-based
+code search) rather than a direct `grep`/`Read`, treat its file path as unverified
+until you `ls`/`Read` it directly. Stale indexes surface files deleted in earlier
+refactors. This check is separate from "read surrounding code to confirm it's a real
+violation" — do the existence check *first*, before spending effort on context
+confirmation, since a nonexistent file has no context to confirm.
 
 Use `grep`/`rg` for the mechanical patterns (bare except, `SELECT *`, `print(`,
-hardcoded secrets patterns) across the scoped files, then read the surrounding code to
-confirm it's a real violation and not a false positive (e.g. a `print()` in a CLI tool
-that's meant to print, or a broad `except` that re-raises).
+hardcoded secrets patterns, and the magic-string clustering above) across the scoped
+files, then read the surrounding code to confirm it's a real violation and not a false
+positive (e.g. a `print()` in a CLI tool that's meant to print, or a broad `except`
+that re-raises).
 
-### Audit Step 4 — Report findings (inline, not to a file)
+### Audit Step 5 — Report findings (inline by default; append-and-dedupe if Step 0 found a doc)
 
 Report directly in the conversation, grouped by severity, most severe first. For each
 finding:
@@ -295,13 +363,21 @@ Severity guide:
   swallowed errors on a critical path.
 - **MEDIUM** — correctness risk under load (N+1, unbounded transactions, no retry on
   transient failures), missing tests on core logic.
-- **LOW** — style/maintainability (naming, magic numbers, duplication) with no runtime
-  risk.
+- **LOW** — style/maintainability (naming, magic numbers/strings, duplication) with no
+  runtime risk.
 
-End with a one-line summary: total findings by severity, and which doc files were
-consulted — same citation discipline as Step 4 above.
+**"Checked and cleared" list is required, not optional.** List every smell category
+and lane you actually checked that produced *no* finding, e.g. "Checked and cleared:
+magic-string discriminators (frontend), N+1 queries (api/), hardcoded secrets (config/)
+— none found." Without this, a re-run (or a different reviewer) can't tell "nobody
+looked at this" from "looked and it's clean" — that ambiguity is exactly what let a
+finding fall through a previous audit's cracks.
 
-### Audit Step 5 — Fixes are opt-in
+End with a one-line summary: total findings by severity, the "checked and cleared"
+list above, and which doc files were consulted — same citation discipline as Step 4
+of the writing/reviewing workflow above.
+
+### Audit Step 6 — Fixes are opt-in
 
 After the report, ask: "Want me to apply any of these fixes?" Do not edit code in this
 mode unless the user says yes — this mirrors the "never modify without approval" rule.

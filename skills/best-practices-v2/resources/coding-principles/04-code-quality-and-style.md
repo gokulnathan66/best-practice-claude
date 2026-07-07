@@ -75,6 +75,53 @@ def send_notification(user, msg: str, channels: list[Channel]) -> None:
 
 ---
 
+## Magic Strings as Cross-File Discriminators
+
+Magic *numbers* are a single-file smell — grep the file, spot the bare literal. Magic
+*strings used as discriminators* are a **cross-file** smell, and need a different
+search shape: the same string literal used as a dict key, an enum-like tag, or a
+first-arg to a dispatch method (`bus.publish("order_created", ...)`,
+`config["feature_flag"]`, `if status == "pending-disposition"`) reappearing across
+several files with no shared constant, `Enum`, or `Literal[...]` backing it. A
+single-file review will never catch this — each occurrence looks fine in isolation;
+the risk is that a typo or a rename in one file silently desyncs from the others.
+
+**How to find it:**
+
+1. Grep every call site of the shape `X.method("literal", ...)` or `dict["literal"]` /
+   `dict.get("literal")` across the codebase.
+2. Cluster the results by literal value.
+3. Flag any literal that appears in **3 or more files** with **no shared
+   enum/constant/type** defining it.
+
+**Before flagging — check it isn't already type-safe:** if the literal is a member of
+an already-declared `Enum`, `Literal[...]`, Pydantic enum field, or (in TypeScript) a
+union type, it's compile-time checked and **not a finding** — the compiler/type-checker
+already prevents drift. Only flag bare strings with no backing type.
+
+Bad (ungoverned, no backing type):
+
+```python
+# scattered across order_service.py, notification_service.py, audit_log.py
+if action == "order_created":
+    ...
+```
+
+Good (single source of truth, typo-proof):
+
+```python
+# actions.py
+class AuditAction(str, Enum):
+    ORDER_CREATED = "order_created"
+    ORDER_CANCELLED = "order_cancelled"
+
+# elsewhere
+if action == AuditAction.ORDER_CREATED:
+    ...
+```
+
+---
+
 ## Code Quality Tools
 
 PEP 8-aligned tools and static analysis improve consistency and catch issues early.
@@ -107,6 +154,8 @@ You can encode these preferences in your README and in lint rules (e.g., banning
 - Domain code must not import from adapters or frameworks.
 - All new functions/classes must be type-hinted.
 - No direct `requests` calls outside adapter modules.
+- No bare string literal used as a dict key/discriminator across 3+ files without a
+  shared `Enum`/`Literal`/union type backing it.
 
 **PR checklist:**
 
